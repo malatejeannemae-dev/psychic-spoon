@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Reign! 💖</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        color: #4a004a;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #e60073;
+    }
+
+    button {
+        background-color: #ff99cc;
+        border: none;
+        padding: 15px 25px;
+        margin: 10px;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+        background-color: #e60073;
+        transform: scale(1.05);
+    }
+
+    .message {
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 25px;
+        margin-top: 20px;
+        max-width: 700px;
+        line-height: 1.6;
+        font-size: 18px;
+        text-align: left;
+        color: #660033;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Butterflies animation */
+    .butterfly {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-image: url('https://i.ibb.co/3m2tYsm/butterfly.png');
+        background-size: cover;
+        animation: fly 10s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fly {
+        0% { transform: translate(0,0) rotate(0deg); }
+        25% { transform: translate(200px,-150px) rotate(45deg); }
+        50% { transform: translate(-150px,-300px) rotate(-30deg); }
+        75% { transform: translate(150px,-450px) rotate(60deg); }
+        100% { transform: translate(0,0) rotate(0deg); }
+    }
+</style>
+</head>
+<body>
+
+<h1>Hello Reign! 💖</h1>
+
+<button onclick="showMessage(1)">If you're feeling anxious</button>
+<button onclick="showMessage(2)">If you're feeling sad</button>
+<button onclick="showMessage(3)">Exit</button>
+
+<div class="message" id="output">Choose an option above to see your message!</div>
+
+<!-- Butterflies -->
+<div class="butterfly" style="top:20%; left:10%; animation-duration:12s;"></div>
+<div class="butterfly" style="top:40%; left:80%; animation-duration:15s;"></div>
+<div class="butterfly" style="top:70%; left:30%; animation-duration:18s;"></div>
+
+<script>
+function showMessage(choice) {
+    let message = "";
+    switch(choice) {
+        case 1:
+            message = `
+            💪 You are stronger than your anxious thoughts!<br><br>
+            “Breathe. Let go. And remind yourself that this very moment is the only one you know you have for sure.” – Oprah Winfrey<br><br>
+            You don’t have to have it all figured out to move forward.<br><br>
+            “You can’t calm the storm, so stop trying. What you can do is calm yourself.” – Annette Vaillancourt<br><br>
+            Be gentle with yourself. You’re doing the best you can.<br><br>
+            Give yourself the same care and attention that you give to others and watch yourself bloom.
+            `;
+            break;
+        case 2:
+            message = `
+            “This too shall pass.” – Persian Proverb<br><br>
+            The pain you feel today is the strength you feel tomorrow.<br><br>
+            Let yourself mourn, but don’t let yourself dwell forever.<br><br>
+            Love yourself enough to move on from what no longer serves you.<br><br>
+            Let go of what’s gone. Focus on what’s ahead.
+            `;
+            break;
+        case 3:
+            message = `🙏 Thank you for staying even though it's hard. We are here for you!`;
+            break;
+        default:
+            message = `⚠️ Invalid choice! Please select again.`;
+    }
+    document.getElementById("output").innerHTML = message;
+}
+</script>
+
+</body>
+</html>
